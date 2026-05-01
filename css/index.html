@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyOne</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32 ,700 , 600 ,400 ,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="components/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+
+<body>
+
+
+
+
+<header>
+ 
+  <nav class="nav collapsible" aria-label="Main">
+    <a class="nav__brand" href="/" aria-label="Smart Air-Quality Mesh Home">
+      <img src="/images/wind-svgrepo-com (3).svg" alt="Smart Air-Quality Mesh logo">
+    </a>
+
+
+   <!--
+    <svg class="icon icon--white nav__toggler" role="button" tabindex="0"
+         aria-controls="primary-navigation" aria-expanded="false">
+      <use xlink:href="images/sprite.svg#menu"></use>
+    </svg>
+-->
+    
+
+    <ul id="primary-navigation" class="list nav__list collapsible__content">
+      <li class="nav__item">
+  <a href="https://www.google.com/maps/place/Amman,+Jordan/"
+     target="_blank"
+     rel="noopener"
+     id="aqm-link-map"
+     data-nav="map">
+    Live Map
+  </a>
+</li>
+
+      <li class="nav__item"><a href="/nodes" id="aqm-link-nodes" data-nav="nodes">Nodes</a></li>
+<li class="nav__item"><a href="/reports" id="aqm-link-reports" data-nav="reports">Reports</a></li>
+<li class="nav__item"><a href="/community" id="aqm-link-community" data-nav="community">Community</a></li>
+
+  </nav>
+</header>
+
+<section class="block block--dark block--skewed-left hero">
+  <div class="container grid grid--1x2">
+    <header class="block__header hero__content">
+      <h1 class="block__heading">Smart Air-Quality Mesh</h1>
+     <p class="hero__tagline">
+  An intelligent sensor mesh network that monitors air quality in real-time 
+  (PM2.5, PM10, CO₂, temperature, humidity) with live map visualization.
+</p>
+
+<a href="https://www.google.com/maps/place/Amman,+Jordan/"
+     target="_blank"
+     rel="noopener"
+     id="aqm-link-map"
+     data-nav="map" 
+     class="btn btn--accent btn--stretched">View Live Map</a>
+
+    </header>
+
+    <img class="hero__img" src="/images/Adobe Express - file.png" alt="Smart Air-Quality Mesh illustration">
+
+</section>
+
+
+
+
+
+
+
+
+
+
+<!-- 
+<section class="block container block-domain">
+  <header class="block__header">
+    <h2>Explore Air Quality Data</h2>
+    <p>Search for a city or sensor node to view real-time measurements across the mesh.</p>
+  </header>
+  <div class="input-group" role="search" aria-label="Search city or node">
+    <input 
+      type="search" 
+      class="input" 
+      placeholder="Enter city name or node ID..." 
+      name="q" 
+      data-search="city-or-node">
+    <button class="btn btn--accent" type="submit">
+      <svg class="icon icon--white">
+        <use xlink:href="images/sprite.svg#search"></use>
+      </svg>
+      Search
+    </button>
+  </div>
+</section> -->
+
+
+
+   <!--<header>
+
+        <nav class="nav collapsible">
+               <a class="nav__brand" href="/"><img src="/images/cld-cloud-network-folder-svgrepo-com (1).svg" alt=""></a>
+
+            <svg class="icon icon--white nav__toggler">
+                <use xlink:href="images/sprite.svg#menu"></use>
+            </svg>
+            <ul class="list nav__list collapsible__content">
+                <li class="nav__item"><a href="#">Hosting</a></li>
+                <li class="nav__item"><a href="#">VPS</a></li>
+                <li class="nav__item"><a href="#">Domain</a></li>
+                <li class="nav__item"><a href="#">Pricing</a></li>
+
+            </ul>
+        </nav>
+
+
+    </header>  -->
+
+
+    <!--
+    <section class="block block--dark block--skewed-left hero">
+        <div class="container grid grid1x2">
+            <header class="block__header hero__content">
+                <h1 class="block__heading">Cloud Hosting For Pros</h1>
+                <p class="hero__tagline">Deploy your website in less than 60 seconds</p>
+                <a href="" class="btn btn--accent btn--stretched">Get Starte</a>
+        </div>
+        <img class="hero__img" src="/images/banner.png" alt="">
+        </header>
+    </section>
+
+-->
+
+
+
+
+
+
+
+
+
+
+<!--
+    <section class="block container block-domain">
+        <header class="block__header">
+            <h2> Starting at $9 per month </h2>
+            <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Fuga, distinctio!</p>
+        </header>
+        <div class="input-group">
+            <input type="text" class="input" placeholder="Enter Domain Name Here...">
+
+            <button class="btn btn--accent">
+                <svg class="icon icon--white">                    <use xlink:href="images/sprite.svg#search"></use>
+                </svg>Search</button>
+
+        </div> 
+        <ul class="list block-domain__prices">
+            <li><span class="badge badge--secondary">.com $9</span></li>
+            <li>.sg $10</li>
+            <li>.space $11</li>
+            <li>.info $14</li>
+            <li>.net $10</li>
+            <li>.xzy $10</li>
+        </ul>
+    </section>
+-->
+
+
+
+
+
+
+<section class="block container">
+  <header class="block__header">
+    <h2>Monitor Air Quality. Grow City-Level Coverage.</h2>
+    <p>Deploy sensor nodes, stream real-time data, and visualize the mesh on an interactive map.</p>
+  </header>
+
+  <article class="feature grid grid--1x2">
+    <div class=" feature__content" data-aos="fade-right">
+                <span class="icon-container">
+                    <svg class="icon icon--primary">
+                        <use xlink:href="images/sprite.svg#easy"></use>
+                    </svg>
+                </span>
+    <!--<div class="feature__content" data-aos="fade-right">
+      <span class="icon-container">
+        
+        <svg class="icon icon--primary">
+         
+          <use xlink:href="images/sprite.svg#air-sensor"></use>
+        </svg>
+    -->
+      <!-- </span>
+      <h3 class="feature__heading">Real-time Monitoring</h3>
+      <p>
+        Track PM2.5, PM10, CO₂, temperature, and humidity in real time. View latest readings per node and historical trends.
+      </p>
+      <a href="/map" class="link-arrow">View Live Map  </a>
+       -->
+
+
+       <h3 class="feature__heading">Mesh Coverage & Open API</h3>
+<p>
+  Smart Air-Quality Mesh provides a connected network of sensors that monitor air conditions 
+  across different locations. The platform helps communities, researchers, and decision-makers 
+  access reliable environmental data, visualize pollution patterns, and act faster to improve air quality.
+</p>
+<a href="/api" class="link-arrow">Explore the API</a>
+
+
+    
+
+
+
+
+
+
+    </div>
+
+    <img data-aos="zoom-in-left" class="feature__img" src="/images/M1.png"
+         alt="Real-time air quality dashboard">
+  </article>
+</section>
+
+<section class="block container">
+  <article class="feature grid grid--1x2">
+    <img data-aos="zoom-in-left" class="feature__img" src="/images/mesh.png"
+         alt="City mesh with distributed sensor nodes">
+
+    <div class="feature__content" data-aos="fade-left">
+      <span class="icon-container">
+        <svg class="icon icon--primary">
+          <!-- replace with a mesh/network icon in your sprite -->
+          <use xlink:href="images/sprite.svg#mesh-network"></use>
+        </svg>
+      </span>
+      <!-- <h3 class="feature__heading">Mesh Coverage & Open API</h3>
+      <p>
+        Discover node status across the city, filter by area or pollutant, and integrate data via a simple read-only API.
+      </p>
+      <a href="/api" class="link-arrow">Explore the API</a>
+    </div> -->
+     <h3 class="feature__heading">Real-time Monitoring</h3>
+<p>
+  The system continuously measures key air-quality indicators:
+  <strong>PM2.5</strong>  and 
+  <strong>PM10</strong> which affect respiratory health, 
+  as well as <strong>CO₂</strong> levels indicating air ventilation quality. 
+  Temperature and humidity sensors help analyze how weather conditions impact pollution trends.
+</p>
+<a href="/map" class="link-arrow">View Live Map</a>
+
+
+  </article>
+</section>
+
+
+
+<!--
+    <section class="block container">
+        <header class="block__header">
+            <h2>Host On The Cloud To Keep Growing</h2>
+            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eveniet, nobis?</p>
+        </header>
+        <article class="feature grid grid--1x2 ">
+            <div class=" feature__content" data-aos="">
+                <span class="icon-container">
+                    <svg class="icon icon--primary">
+                        <use xlink:href="images/sprite.svg#easy"></use>
+                    </svg>
+                </span>
+                <h3 class="feature__heading">Super Easy To Use</h3>
+                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Magnam praesentium et facilis perspiciatis
+                    modi
+                    cupiditate labore vero itaque eum facere.</p>
+                <a href="#" class="link-arrow">Learn More</a>
+            </div>
+            <img data-aos="zoom-in-left" class="feature__img" src="/images/easy.jpg" alt="">
+        </article>
+    </section>
+    <section class="block container">
+        <article class="feature grid grid--1x2 ">
+            <img class="feature__img" src="/images/fast.jpg" alt="">
+            <div class="feature__content">
+                <span class="icon-container">
+                    <svg class="icon icon--primary">
+                        <use xlink:href="images/sprite.svg#computer"></use>
+                    </svg>
+                </span>
+                <h3 class="feature__heading">Simple Fast Website</h3>
+                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Magnam praesentium et facilis perspiciatis
+                    modi
+                    cupiditate labore vero itaque eum facere.</p>
+                <a href="#" class="link-arrow">Learn More</a>
+            </div>
+
+        </article>
+    </section>
+-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+<section class="block">
+  <header class="block__header">
+    <h2>Real-world Deployments</h2>
+    <p>See how communities and research teams are using the Smart Air-Quality Mesh.</p>
+  </header>
+  <div class="container">
+    <div class="card testimonial">
+      <div class="grid grid--1x2">
+        <div class="testimonial__image">
+          <img src="images/amman-nodes.jpg" alt="Sensor node installed in Amman">
+          <span class="icon-container icon-container--accent">
+            <svg class="icon icon--white icon--small">
+              <use xlink:href="images/sprite.svg#quotes"></use>
+            </svg>
+          </span>
+        </div>
+        <blockquote class="quote">
+          <p class="quote__text">
+            “With just 10 sensor nodes deployed in central Amman, we built a reliable mesh that highlights peak PM2.5 hours every day. This data is now shared with local schools and health centers.”
+          </p>
+          <footer>
+            <div class="media">
+              <div class="media__image">
+                <svg class="icon icon--primary quote__line">
+                  <use xlink:href="images/sprite.svg#line"></use>
+                </svg>
+              </div>
+              <div class="media__body">
+                <h3 class="media__title quote__author">Amman Pilot Project</h3>
+                <p class="quote__org">University Research Lab</p>
+              </div>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+-->
+
+
+
+
+
+
+
+
+<section class="block block--dark block--skewed-right block-showcase">
+  <header class="block__header">
+    <h2 style="color:#00c896;" >Insights Dashboard</h2>
+    
+  </header>
+  <div class="container grid grid--1x2">
+    <img class="block-showcase__image" src="/images/A2.png" alt="Air quality dashboard">
+
+    <ul class="list">
+      <li>
+        <div class="media">
+          <div class="media__image">
+            <svg class="icon icon--primary">
+              <use xlink:href="/images/sprite.svg#snap"></use>
+            </svg>
+          </div>
+          <div class="media__body">
+            <h3 class="media__title" style="color:#00c896;">Live Sensor Readings</h3>
+            <p style="color:white;">Track PM2.5, PM10, CO₂, temperature, and humidity values in real time across the mesh network.</p>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="media">
+          <div class="media__image">
+            <svg class="icon icon--primary">
+              <use xlink:href="/images/sprite.svg#snap"></use>
+            </svg>
+          </div>
+          <div class="media__body">
+            <h3 class="media__title" style="color:#00c896;">Interactive Map</h3>
+            <p style="color:white;">Visualize distributed sensor nodes on a city map, filter by area or pollutant, and check node status instantly.</p>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="media">
+          <div class="media__image">
+            <svg class="icon icon--primary">
+              <use xlink:href="/images/sprite.svg#snap"></use>
+            </svg>
+          </div>
+          <div class="media__body">
+            <h3 class="media__title" style="color:#00c896;">Reports & Alerts</h3>
+            <p style="color:white;">Generate downloadable reports, set custom thresholds, and receive alerts when pollution levels exceed safe limits.</p>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+<!-- 
+
+
+
+<section class="block container block-domain">
+  <header class="block__header">
+    <h2>Explore Air Quality Data</h2>
+    <p>Search for a city or sensor node to view real-time measurements across the mesh.</p>
+  </header>
+  <div class="input-group" role="search" aria-label="Search city or node">
+    <input 
+      type="search" 
+      class="input" 
+      placeholder="Enter city name or node ID..." 
+      name="q" 
+      data-search="city-or-node">
+    <button class="btn btn--accent" type="submit">
+      <svg class="icon icon--white">
+        <use xlink:href="images/sprite.svg#search"></use>
+      </svg>
+      Search
+    </button>
+  </div>
+</section>
+
+ -->
+
+
+
+
+<!--  
+<section class="block container block-domain">
+    <header class="block__header">
+        <h2> Starting at $9 per month </h2>
+        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Fuga, distinctio!</p>
+    </header>
+    <div class="input-group">
+        <input type="text" class="input" placeholder="Enter Domain Name Here...">
+
+        <button class="btn btn--accent">
+            <svg class="icon icon--white">
+                <use xlink:href="images/sprite.svg#search"></use>
+            </svg>Search</button>
+
+    </div>
+  
+</section> -->
+
+
+
+<!-- <section class="block container block-domain">
+  <header class="block__header">
+    <h2>Connect Mesh Data to Hedera</h2>
+    <p>Store and verify air-quality readings on Hedera Hashgraph.</p>
+  </header>
+  <div class="input-group">
+    <input type="text" class="input" placeholder="Enter Node ID or Key...">
+    <button class="btn btn--accent" id="hedera-connect">
+      <svg class="icon icon--white">
+        <use xlink:href="images/sprite.svg#link"></use>
+      </svg>
+      Connect
+    </button>
+  </div>
+</section>
+
+<script>
+  document.getElementById('hedera-connect').addEventListener('click', () => {
+    // لسا هون بتحط منطق Hedera SDK (JavaScript)
+    // مؤقتاً نفتح رابط Hedera
+    window.open('https://hedera.com', '_blank');
+  });
+</script>
+
+ -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="block block--dark footer">
+  <div class="container grid footer__sections">
+    
+    <!-- Section 1 -->
+    <section class="collapsible collapsible--expanded footer__section">
+      <header class="collapsible__header">
+        <h2 class="collapsible__heading footer__heading">Platform</h2>
+        <svg class="icon icon--primary collapsible__search">
+          <use xlink:href="images/sprite.svg#search"></use>
+        </svg>
+      </header>
+      <div class="collapsible__content">
+        <ul class="list">
+          <li><a href="/map">Live Map</a></li>
+          <li><a href="/nodes">Sensor Nodes</a></li>
+          <li><a href="/insights">Insights & Analytics</a></li>
+          <li><a href="/api">Open Data API</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="collapsible footer__section">
+      <header class="collapsible__header">
+        <h2 class="collapsible__heading footer__heading">Resources</h2>
+        <svg class="icon icon--primary collapsible__search">
+          <use xlink:href="images/sprite.svg#search"></use>
+        </svg>
+      </header>
+      <div class="collapsible__content">
+        <ul class="list">
+          <li><a href="/docs">Documentation</a></li>
+          <li><a href="/reports">Air Quality Reports</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="collapsible footer__section">
+      <header class="collapsible__header">
+        <h2 class="collapsible__heading footer__heading">About</h2>
+        <svg class="icon icon--primary collapsible__search">
+          <use xlink:href="images/sprite.svg#search"></use>
+        </svg>
+      </header>
+      <div class="collapsible__content">
+        <ul class="list">
+          <li><a href="/about">Our Mission</a></li>
+          <li><a href="/partners">Partners</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Branding -->
+    <section class="footer__brand">
+
+      <p class="footer__copryright">© 2025 Smart Air-Quality Mesh</p>
+    </section>
+
+  </div>
+</footer>
+
+
+<!-- 
+<footer class="block block--dark footer">
+    <div class="container grid footer__sections">
+        <section class="collapsible collapsible--expanded footer__section">
+            <header class="collapsible__header">
+                <h2 class="collapsible__heading footer__heading">Products</h2>
+                <svg class="icon icon--primary collapsible__search">
+                    <use xlink:href="images/sprite.svg#search"></use>
+                </svg>
+            </header>
+            <div class="collapsible__content">
+                <ul class="list">
+                    <li> <a href="#">Website Hosting</a></li>
+                    <li><a href="#">Free AutoMated WordPress</a></li>
+                    <li><a href="#">Migrations</a></li>
+                </ul>
+            </div>
+        </section>
+        <section class="collapsible footer__section">
+            <header class="collapsible__header">
+                <h2 class="collapsible__heading footer__heading">Item 2</h2>
+                <svg class="icon icon--primary collapsible__search">
+                    <use xlink:href="images/sprite.svg#search"></use>
+                </svg>
+            </header>
+            <div class="collapsible__content">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum, perspiciatis.
+            </div>
+        </section>
+        <section class="collapsible  footer__section">
+            <header class="collapsible__header">
+                <h2 class="collapsible__heading footer__heading">Item 3</h2>
+                <svg class="icon icon--primary collapsible__search">
+                    <use xlink:href="images/sprite.svg#search"></use>
+                </svg>
+            </header>
+            <div class="collapsible__content">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum, perspiciatis.
+            </div>
+        </section>
+        <section class="footer__brand">
+            <img src="images/logo.svg" alt="">
+            <p class="footer__copryright">CopyRight 2025 W4seem</p>
+        </section>
+    </div>
+</footer> -->
+
+
+
+
+
+
+
+
+
+    <script src="main.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+</body>
+
+</html>

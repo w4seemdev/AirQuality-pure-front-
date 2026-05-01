@@ -1,0 +1,386 @@
+
++<!DOCTYPE html>
++<html lang="en">
++<head>
++  <meta charset="UTF-8" />
++  <title>Hedera Proof Publisher</title>
++  <style>
++    :root {
+      color-scheme: light;
++      font-family: "Inter", "Segoe UI", sans-serif;
++      --accent: #00c896;
++      --muted: #6b7280;
++      --surface: #f6f8fa;
++      --border: #eef2f6;
++      --ink: #111827;
++    }
++
++    body {
++      margin: 0;
++      padding: 2rem;
++      background: #fff;
++      color: var(--ink);
++    }
++
++    .block {
++      display: block;
++      margin-inline: auto;
++      max-width: 1100px;
++    }
++
++    .block__header {
++      margin-bottom: 2rem;
++    }
++
++    .block__heading {
++      margin: 0 0 .5rem;
++      font-size: clamp(1.75rem, 3vw, 2.25rem);
++    }
++
++    .block__header p {
++      margin: 0;
++      max-width: 60ch;
++      line-height: 1.6;
++    }
++
++    .grid {
++      display: grid;
++      gap: 2rem;
++    }
++
++    .grid--1x2 {
++      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
++    }
++
++    .feature__content {
++      background: #fff;
++      padding: 1.5rem;
++      border-radius: 1rem;
++      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
++    }
++
++    .feature__header {
++      display: flex;
++      align-items: center;
++      gap: .75rem;
++      margin-bottom: 1rem;
++    }
++
++    .feature__title {
++      font-weight: 700;
++    }
++
++    .feature__subtitle {
++      font-size: .9rem;
++      color: rgba(0, 0, 0, .6);
++    }
++
++    .icon-container {
++      display: grid;
++      place-items: center;
++      width: 3rem;
++      height: 3rem;
++      border-radius: 50%;
++      background: rgba(0, 200, 150, 0.08);
++    }
++
++    form {
++      display: grid;
++      gap: 1rem;
++    }
++
++    .sr-only {
++      position: absolute;
++      width: 1px;
++      height: 1px;
++      padding: 0;
++      margin: -1px;
++      overflow: hidden;
++      clip: rect(0, 0, 0, 0);
++      white-space: nowrap;
++      border: 0;
++    }
++
++    .input {
++      width: 100%;
++      padding: .75rem 1rem;
++      border: 1px solid var(--border);
++      border-radius: .75rem;
++      font-size: 1rem;
++      transition: border-color .2s ease, box-shadow .2s ease;
++    }
++
++    .input:focus {
++      outline: none;
++      border-color: var(--accent);
++      box-shadow: 0 0 0 3px rgba(0, 200, 150, 0.2);
++    }
++
++    .btn-row {
++      display: flex;
++      flex-wrap: wrap;
++      gap: .5rem;
++    }
++
++    .btn {
++      appearance: none;
++      border: 1px solid transparent;
++      border-radius: 999px;
++      padding: .65rem 1.3rem;
++      font-weight: 600;
++      cursor: pointer;
++      transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease;
++      background: #e5e7eb;
++      color: #1f2937;
++    }
++
++    .btn:hover {
++      transform: translateY(-1px);
++      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.1);
++    }
++
++    .btn--accent {
++      background: var(--accent);
++      color: #fff;
++    }
++
++    .btn--outline {
++      background: transparent;
++      border-color: var(--accent);
++      color: var(--accent);
++    }
++
++    .feedback {
++      margin-top: .75rem;
++      min-height: 1.5rem;
++      font-size: .9rem;
++      color: var(--muted);
++    }
++
++    .card {
++      height: 100%;
++      background: #fff;
++      border-radius: 1rem;
++      padding: 1.25rem;
++      box-shadow: inset 0 0 0 1px var(--border);
++      display: grid;
++      gap: 1rem;
++    }
++
++    .card__title {
++      margin: 0;
++      font-size: 1.1rem;
++    }
++
++    .proof-grid {
++      display: grid;
++      gap: .5rem;
++    }
++
++    .proof-meta {
++      display: flex;
++      flex-wrap: wrap;
++      gap: 1.5rem;
++    }
++
++    .proof-label {
++      font-weight: 700;
++      font-size: .95rem;
++    }
++
++    .proof-label--spaced {
++      margin: 0 0 .5rem;
++    }
++
++    pre {
++      margin: 0;
++      background: var(--surface);
++      padding: .75rem;
++      border-radius: .75rem;
++      white-space: pre-wrap;
++      word-break: break-all;
++      font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
++    }
++
++    .recent-proof-list {
++      max-height: 160px;
++      overflow: auto;
++    }
++
++    .recent-table {
++      width: 100%;
++      border-collapse: collapse;
++      font-size: .9rem;
++    }
++
++    .recent-table tbody tr td {
++      padding: .35rem 0;
++      border-bottom: 1px solid var(--border);
++    }
++
++    .link-arrow {
++      display: inline-flex;
++      align-items: center;
++      gap: .35rem;
++      color: var(--accent);
++      text-decoration: none;
++      font-weight: 600;
++    }
++
++    .link-arrow::after {
++      content: "→";
++      transition: transform .2s ease;
++    }
++
++    .link-arrow:hover::after {
++      transform: translateX(4px);
++    }
++
++    .is-hidden {
++      visibility: hidden;
++    }
++
++    .muted {
++      color: var(--muted);
++    }
++
++    details {
++      border: 1px solid var(--border);
++      border-radius: .75rem;
++      padding: .85rem 1rem;
++      background: #fff;
++    }
++
++    summary {
++      cursor: pointer;
++      font-weight: 600;
++    }
++
++    .list {
++      margin: .5rem 0 0;
++      padding-left: 1.25rem;
++      line-height: 1.6;
++    }
++
++    @media (max-width: 720px) {
++      body {
++        padding: 1.5rem 1rem;
++      }
++
++      .feature__content {
++        padding: 1.25rem;
++      }
++
++      .btn-row {
++        flex-direction: column;
++        align-items: stretch;
++      }
++
++      .btn {
++        width: 100%;
++        text-align: center;
++      }
++    }
++  </style>
++</head>
++<body>
++  <section class="hedera block" id="hedera-integration-section" aria-labelledby="hedera-title">
++    <header class="block__header">
++      <h2 id="hedera-title" class="block__heading">Publish Sensor Readings to Hedera</h2>
++      <p>
++        Anchor sensor readings on Hedera Hashgraph for immutable verification. Compute a SHA-256 proof locally,
++        then publish a compact proof (node_id, ts, hash) via your backend to a Hedera HCS topic.
++      </p>
++    </header>
++
++    <div class="feature grid grid--1x2" role="region" aria-label="Hedera publish controls">
++      <div class="feature__content" id="hedera-controls">
++        <div class="feature__header">
++          <span class="icon-container" aria-hidden="true" title="Hedera">
++            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
++              <circle cx="12" cy="12" r="10" stroke="var(--accent)" stroke-width="1.6" />
++              <path d="M7 12h10" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" />
++            </svg>
++          </span>
++          <div>
++            <div class="feature__title">Hedera Proof Publisher</div>
++            <div class="feature__subtitle">Compute → Sign (server) → Anchor</div>
++          </div>
++        </div>
++
++        <form id="hederaForm" action="/api/hedera/publish" method="POST" novalidate>
++          <label for="nodeId" class="sr-only">Node ID</label>
++          <input id="nodeId" name="node_id" class="input" type="text"
++                 placeholder="Node ID (e.g. JOR-AMM-001)" required aria-required="true" data-field="node-id" />
++
++          <label for="readingPayload" class="sr-only">Reading JSON</label>
++          <textarea id="readingPayload" name="payload" class="input" rows="6"
++                    placeholder='Paste canonical JSON reading, e.g. {"ts":"2025-10-18T12:00:00Z","pm2_5":12.3}'
++                    required aria-required="true" data-field="payload"></textarea>
++
++          <div class="btn-row" role="group" aria-label="Form actions">
++            <button id="previewHash" type="button" class="btn btn--accent" data-action="preview">Preview &amp; Hash</button>
++            <button id="publishHedera" type="button" class="btn btn--outline" data-action="publish">Publish to Hedera</button>
++            <button id="clearForm" type="reset" class="btn" data-action="clear">Clear</button>
++          </div>
++        </form>
++
++        <div id="hederaFeedback" class="feedback" aria-live="polite" role="status">
++          <small class="muted">No proof published yet.</small>
++        </div>
++
++        <details>
++          <summary>How it works</summary>
++          <ul class="list">
++            <li>Client computes a <strong>SHA-256</strong> digest of the reading (stable JSON).</li>
++            <li>Client POSTs { node_id, ts, hash } to <code>/api/hedera/publish</code>.</li>
++            <li>Server (secure) signs and submits the small message to Hedera HCS topic.</li>
++            <li>Server returns <em>topicId</em> and <em>transactionId</em> for verification.</li>
++          </ul>
++        </details>
++      </div>
++
++      <aside class="feature__img" aria-labelledby="lastProofTitle">
++        <div class="card">
++          <h4 id="lastProofTitle" class="card__title">Last Published Proof</h4>
++
++          <div class="proof-grid">
++            <div class="proof-label" aria-describedby="lastHash">Hash (SHA-256)</div>
++            <pre id="lastHash">—</pre>
++
++            <div class="proof-meta" role="list">
++              <div role="listitem">
++                <div class="proof-label">Topic ID</div>
++                <div id="lastTopic" class="proof-value">—</div>
++              </div>
++              <div role="listitem">
++                <div class="proof-label">Transaction</div>
++                <div id="lastTx" class="proof-value">—</div>
++              </div>
++            </div>
++
++            <a id="verifyLink" href="#" class="link-arrow is-hidden" target="_blank" rel="noopener">
++              View on Hedera Explorer
++            </a>
++          </div>
++
++          <hr aria-hidden="true" />
++
++          <div>
++            <h5 class="proof-label proof-label--spaced">Recent Proofs</h5>
++            <div id="recentProofs" class="recent-proof-list">
++              <table class="recent-table" aria-describedby="recentProofsCaption">
++                <caption id="recentProofsCaption" class="sr-only">Recently published proofs</caption>
++                <thead></thead>
++                <tbody id="recentProofsBody">
++                  <tr><td colspan="3" class="muted">No proofs yet.</td></tr>
++                </tbody>
++              </table>
++            </div>
++          </div>
++        </div>
++      </aside>
++    </div>
++  </section>
++</body>
++</html>
