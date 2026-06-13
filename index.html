@@ -1,178 +1,244 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Air mesh control</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32 ,700 , 600 ,400 ,100..900&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="css/normalize.css">
-    <link rel="stylesheet" href="css/components/styles.css">
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+        content="Smart Air-Quality Mesh — an intelligent sensor mesh network monitoring PM2.5, PM10, CO₂, temperature and humidity in real time, with live map visualization and Hedera-anchored data proofs.">
+  <meta name="theme-color" content="#0a121f">
+  <title>Smart Air-Quality Mesh — Real-time Air-Quality Monitoring</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Spline+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/components/styles.css">
 </head>
 
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
+
 <header>
   <nav class="nav collapsible" aria-label="Main">
-    <a class="nav__brand" href="/" aria-label="Smart Air-Quality Mesh Home">
-      <img src="/images/wind-svgrepo-com (3).svg" alt="Smart Air-Quality Mesh logo">
+    <a class="nav__brand" href="/" aria-label="Smart Air-Quality Mesh home">
+      <img src="/images/wind-svgrepo-com (3).svg" alt="" aria-hidden="true">
+      <span class="nav__brand-text">Air-Quality Mesh</span>
     </a>
+
+    <button class="nav__toggler" type="button" aria-label="Toggle navigation menu"
+            aria-controls="primary-navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
 
     <ul id="primary-navigation" class="list nav__list collapsible__content">
       <li class="nav__item">
-  <a href="https://www.iqair.com/air-quality-map"
-     target="_blank"
-     rel="noopener"
-     id="aqm-link-map"
-     data-nav="map">
-    Live Map
-  </a>
-</li>
+        <a href="https://www.iqair.com/air-quality-map" target="_blank" rel="noopener"
+           id="aqm-link-map" data-nav="map">Live Map</a>
+      </li>
       <li class="nav__item"><a href="/nodes" id="aqm-link-nodes" target="_blank" data-nav="nodes">Nodes</a></li>
-<li class="nav__item"><a href="https://www.iqair.com/newsroom" target="_blank"  id="aqm-link-reports" data-nav="reports">Reports</a></li>
-<li class="nav__item"><a href="https://www.iqair.com/jordan/amman"  target="_blank" id="aqm-link-community" data-nav="community">Community</a></li>
+      <li class="nav__item"><a href="reports.html" id="aqm-link-reports" data-nav="reports">Reports</a></li>
+      <li class="nav__item"><a href="https://www.iqair.com/jordan/amman" target="_blank" rel="noopener" id="aqm-link-community" data-nav="community">Community</a></li>
+    </ul>
   </nav>
 </header>
 
-<section class="block block--dark block--skewed-left hero">
+<main id="main">
+
+<!-- ===================== HERO ===================== -->
+<section class="block block--dark hero">
   <div class="container grid grid--1x2">
-    <header class="block__header hero__content">
-      <h1 class="block__heading">Smart Air-Quality Mesh</h1>
-     <p class="hero__tagline">
-  An intelligent sensor mesh network that monitors air quality in real-time 
-  (PM2.5, PM10, CO₂, temperature, humidity) with live map visualization.
-</p>
+    <div class="hero__content" data-reveal>
+      <span class="eyebrow">Live mesh • Hedera-anchored</span>
+      <h1 class="block__heading">Breathe the<br><span class="hero__title-grad">data behind your air</span></h1>
+      <p class="hero__tagline">
+        An intelligent sensor mesh that monitors air quality in real time —
+        PM2.5, PM10, CO₂, temperature and humidity — with live map visualization
+        and tamper-proof readings.
+      </p>
 
-<a href="https://www.iqair.com/air-quality-map"
-     target="_blank"
-     rel="noopener"
-     id="aqm-link-map"
-     data-nav="map" 
-     class="btn btn--accent btn--stretched">View Live Map</a>
+      <div class="hero__cta">
+        <a href="https://www.iqair.com/air-quality-map" target="_blank" rel="noopener"
+           data-nav="map" class="btn btn--accent btn--stretched">View Live Map</a>
+        <a href="#hedera-integration-section" class="btn btn--outline">Anchor a Reading</a>
+      </div>
 
-    </header>
-
-    <img class="hero__img" src="/images/Adobe Express - file.png" alt="Smart Air-Quality Mesh illustration">
-
-</section>
-
-
-<section class="block container">
-  <header class="block__header">
-    <h2>Monitor Air Quality,Grow City-Level Coverage.</h2>
-    <p>Deploy sensor nodes, Stream real-time data and visualize the mesh on an interactive map.</p>
-  </header>
-
-  <article class="feature grid grid--1x2">
-    <div class=" feature__content" data-aos="fade-right">
-                <!-- <span class="icon-container">
-                    <svg class="icon icon--primary">
-                        <use xlink:href="images/sprite.svg#easy"></use>
-                    </svg>
-                </span> -->
-    
-       <h3 class="feature__heading">Mesh Coverage & Open API</h3>
-<p>
-  Smart Air-Quality Mesh provides a connected network of smart sensor nodes that continuously monitor 
-  key air-quality indicators such as PM2.5, PM10, CO₂, temperature, and humidity across different locations. 
-  Each node communicates within a distributed mesh architecture, ensuring that real-time environmental data 
-  is gathered efficiently even in areas with limited connectivityBuilt with open-access principles and integrated with the Hedera Hashgraph network, Smart Air-Quality Mesh 
-  guarantees data transparency, immutability, and accessibility
- 
-</p>
-
-
-    
-
-
-
-
-
-
+      <dl class="hero__metrics">
+        <div class="hero__metric">
+          <dt class="hero__metric-label">Pollutants tracked</dt>
+          <dd class="hero__metric-value">5</dd>
+        </div>
+        <div class="hero__metric">
+          <dt class="hero__metric-label">Update cadence</dt>
+          <dd class="hero__metric-value">60s</dd>
+        </div>
+        <div class="hero__metric">
+          <dt class="hero__metric-label">Data integrity</dt>
+          <dd class="hero__metric-value">SHA-256</dd>
+        </div>
+      </dl>
     </div>
 
-    <img data-aos="zoom-in-left" class="feature__img" src="/images/M1.png"
-         alt="Real-time air quality dashboard">
-  </article>
+    <div class="hero__visual" data-reveal>
+      <img class="hero__img" src="/images/Adobe Express - file.png"
+           alt="Smart Air-Quality Mesh dashboard illustration showing distributed sensor nodes">
+      <div class="hero__chip hero__chip--good" aria-hidden="true">
+        <span class="hero__chip-dot"></span>
+        <span>
+          <span class="hero__chip-value">AQI 38</span><br>
+          <span class="hero__chip-label">Amman • Good</span>
+        </span>
+      </div>
+      <div class="hero__chip hero__chip--moderate" aria-hidden="true">
+        <span class="hero__chip-dot"></span>
+        <span>
+          <span class="hero__chip-value">PM2.5 21</span><br>
+          <span class="hero__chip-label">µg/m³ • Moderate</span>
+        </span>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="block container">
-  <article class="feature grid grid--1x2">
-    <img data-aos="zoom-in-left" class="feature__img" src="/images/mesh.png"
-         alt="City mesh with distributed sensor nodes">
-
-    <div class="feature__content" data-aos="fade-left">
-      <!-- <span class="icon-container">
-        <svg class="icon icon--primary">
-          <use xlink:href="images/sprite.svg#mesh-network"></use>
-        </svg>
-      </span> -->
-     
-     <h3 class="feature__heading">Real-time Monitoring</h3>
-<p>
-   The system continuously measures key air-quality indicators including 
-  <strong>PM2.5</strong> and <strong>PM10</strong>, which represent fine and coarse particulate matter 
-  capable of penetrating the respiratory system and impacting human health. 
-  Monitoring these particles provides critical insight into pollution levels generated 
-  by traffic, industrial activity, and environmental conditions. 
-  In addition, <strong>CO₂</strong> concentrations are tracked to evaluate ventilation efficiency 
-  and detect areas with poor air circulation or potential buildup of harmful gases indoors and outdoors.
-</p>
-</p>
-
-
-  </article>
-</section>
-
-
-<section class="block block--dark block--skewed-right block-showcase">
+<!-- ===================== AQI SCALE ===================== -->
+<section class="block container" aria-labelledby="aqi-scale-title">
   <header class="block__header">
-    <h2 style="color:#00c896;" >Insights Dashboard</h2>
-    
+    <span class="eyebrow">Air-quality index</span>
+    <h2 id="aqi-scale-title">A color you can read at a glance</h2>
+    <p>Every node maps to the standard AQI scale, so anyone can understand the air around them in a second.</p>
+  </header>
+
+  <div class="aqi-scale" data-reveal>
+    <article class="aqi-band aqi-band--good">
+      <p class="aqi-band__range">0–50</p>
+      <h3 class="aqi-band__name">Good</h3>
+      <p class="aqi-band__desc">Air quality is satisfactory; little or no risk.</p>
+    </article>
+    <article class="aqi-band aqi-band--moderate">
+      <p class="aqi-band__range">51–100</p>
+      <h3 class="aqi-band__name">Moderate</h3>
+      <p class="aqi-band__desc">Acceptable, but unusually sensitive people take note.</p>
+    </article>
+    <article class="aqi-band aqi-band--usg">
+      <p class="aqi-band__range">101–150</p>
+      <h3 class="aqi-band__name">Sensitive</h3>
+      <p class="aqi-band__desc">Sensitive groups may feel mild effects.</p>
+    </article>
+    <article class="aqi-band aqi-band--unhealthy">
+      <p class="aqi-band__range">151–200</p>
+      <h3 class="aqi-band__name">Unhealthy</h3>
+      <p class="aqi-band__desc">Everyone may begin to experience effects.</p>
+    </article>
+    <article class="aqi-band aqi-band--vunhealthy">
+      <p class="aqi-band__range">201–300</p>
+      <h3 class="aqi-band__name">Very Unhealthy</h3>
+      <p class="aqi-band__desc">Health alert; serious effects for everyone.</p>
+    </article>
+    <article class="aqi-band aqi-band--hazardous">
+      <p class="aqi-band__range">301+</p>
+      <h3 class="aqi-band__name">Hazardous</h3>
+      <p class="aqi-band__desc">Emergency conditions; avoid outdoor activity.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== INTRO ===================== -->
+<section class="block container" aria-labelledby="coverage-title">
+  <header class="block__header">
+    <span class="eyebrow">Why a mesh</span>
+    <h2 id="coverage-title">Monitor air quality, grow city-level coverage</h2>
+    <p>Deploy sensor nodes, stream real-time data and visualize the mesh on an interactive map.</p>
+  </header>
+
+  <article class="feature grid grid--1x2">
+    <div class="feature__content" data-reveal>
+      <span class="icon-container" aria-hidden="true">
+        <svg class="icon icon--primary" viewBox="0 0 24 24" width="28" height="28">
+          <path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8a8 8 0 0 1-8 8Zm1-13h-2v6l5.2 3.1l1-1.6l-4.2-2.5Z"/>
+        </svg>
+      </span>
+      <h3 class="feature__heading">Mesh coverage &amp; open API</h3>
+      <p>
+        Smart Air-Quality Mesh is a connected network of smart sensor nodes that continuously monitor
+        key indicators such as PM2.5, PM10, CO₂, temperature and humidity across many locations.
+        Each node communicates within a distributed mesh, so real-time environmental data keeps flowing
+        even where connectivity is limited. Built on open-access principles and integrated with the
+        Hedera Hashgraph network, it guarantees data transparency, immutability and accessibility.
+      </p>
+    </div>
+
+    <img data-reveal class="feature__img" src="/images/M1.png"
+         alt="Real-time air-quality dashboard with live sensor readings">
+  </article>
+</section>
+
+<section class="block container" aria-labelledby="realtime-title">
+  <article class="feature grid grid--1x2">
+    <img data-reveal class="feature__img" src="/images/mesh.png"
+         alt="City map overlaid with a mesh of distributed sensor nodes">
+
+    <div class="feature__content" data-reveal>
+      <span class="icon-container" aria-hidden="true">
+        <svg class="icon icon--primary" viewBox="0 0 24 24" width="28" height="28">
+          <path fill="currentColor" d="M3 13h2v-2H3Zm4 6h2v-8H7Zm4 0h2V5h-2Zm4 0h2v-6h-2Zm4 0h2V9h-2Z"/>
+        </svg>
+      </span>
+      <h3 class="feature__heading" id="realtime-title">Real-time monitoring</h3>
+      <p>
+        The system continuously measures <strong>PM2.5</strong> and <strong>PM10</strong> — fine and coarse
+        particulate matter that can penetrate the respiratory system and impact human health. Monitoring
+        these particles gives critical insight into pollution from traffic, industry and environmental
+        conditions. <strong>CO₂</strong> concentrations are also tracked to evaluate ventilation efficiency
+        and detect areas with poor circulation or harmful buildup, indoors and out.
+      </p>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== INSIGHTS DASHBOARD ===================== -->
+<section class="block block--dark block-showcase" aria-labelledby="insights-title">
+  <header class="block__header">
+    <span class="eyebrow">Insights</span>
+    <h2 id="insights-title">Insights dashboard</h2>
+    <p>Everything you need to read the air — readings, maps, reports and alerts in one place.</p>
   </header>
   <div class="container grid grid--1x2">
-    <img class="block-showcase__image" src="/images/A2.png" alt="Air quality dashboard">
+    <img class="block-showcase__image" data-reveal src="/images/A2.png"
+         alt="Air-quality dashboard with charts and node status">
 
-    <ul class="list">
+    <ul class="list" data-reveal>
       <li>
         <div class="media">
-          <div class="media__image">
-            <svg class="icon icon--primary">
-              <use xlink:href="/images/sprite.svg#snap"></use>
-            </svg>
+          <div class="media__image" aria-hidden="true">
+            <svg class="icon icon--primary" viewBox="0 0 24 24"><path fill="currentColor" d="M3 12h4l3 8l4-16l3 8h4"/></svg>
           </div>
           <div class="media__body">
-            <h3 class="media__title" style="color:#00c896;">Live Sensor Readings</h3>
-            <p style="color:white;">Track PM2.5, PM10, CO₂, temperature, and humidity values in real time across the mesh network.</p>
+            <h3 class="media__title">Live sensor readings</h3>
+            <p>Track PM2.5, PM10, CO₂, temperature and humidity in real time across the mesh.</p>
           </div>
         </div>
       </li>
       <li>
         <div class="media">
-          <div class="media__image">
-            <svg class="icon icon--primary">
-              <use xlink:href="/images/sprite.svg#snap"></use>
-            </svg>
+          <div class="media__image" aria-hidden="true">
+            <svg class="icon icon--primary" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 14.5 9A2.5 2.5 0 0 1 12 11.5Z"/></svg>
           </div>
           <div class="media__body">
-            <h3 class="media__title" style="color:#00c896;">Interactive Map</h3>
-            <p style="color:white;">Visualize distributed sensor nodes on a city map, filter by area or pollutant, and check node status instantly.</p>
+            <h3 class="media__title">Interactive map</h3>
+            <p>Visualize nodes on a city map, filter by area or pollutant and check node status instantly.</p>
           </div>
         </div>
       </li>
       <li>
         <div class="media">
-          <div class="media__image">
-            <svg class="icon icon--primary">
-              <use xlink:href="/images/sprite.svg#snap"></use>
-            </svg>
+          <div class="media__image" aria-hidden="true">
+            <svg class="icon icon--primary" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7v4l-2 3v1h18v-1l-2-3V9a7 7 0 0 0-7-7Zm0 20a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3Z"/></svg>
           </div>
           <div class="media__body">
-            <h3 class="media__title" style="color:#00c896;">Reports & Alerts</h3>
-            <p style="color:white;">Generate downloadable reports, set custom thresholds, and receive alerts when pollution levels exceed safe limits.</p>
+            <h3 class="media__title">Reports &amp; alerts</h3>
+            <p>Generate downloadable reports, set thresholds and get alerts when pollution exceeds safe limits.</p>
           </div>
         </div>
       </li>
@@ -180,33 +246,33 @@
   </div>
 </section>
 
-
-
+<!-- ===================== HEDERA ===================== -->
 <section class="block container" id="hedera-integration-section" aria-labelledby="hedera-title">
   <header class="block__header">
-    <h2 id="hedera-title" class="block__heading">Publish Sensor Readings to Hedera</h2>
+    <span class="eyebrow">On-chain proofs</span>
+    <h2 id="hedera-title" class="block__heading">Publish sensor readings to Hedera</h2>
     <p>
       Anchor sensor readings on Hedera Hashgraph for immutable verification. Compute a SHA-256 proof locally,
       then publish a compact proof (node_id, ts, hash) via your backend to a Hedera HCS topic.
     </p>
   </header>
 
-  <div class="feature grid grid--1x2" role="region" aria-label="Hedera publish controls">
-    <div class="feature__content" id="hedera-controls">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem;">
+  <div class="hedera-panel" role="region" aria-label="Hedera publish controls">
+    <div class="panel" id="hedera-controls" data-reveal>
+      <div class="panel__head">
         <span class="icon-container" aria-hidden="true" title="Hedera">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" stroke="#00C896" stroke-width="1.6"/>
-            <path d="M7 12h10" stroke="#00C896" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="10" stroke="var(--color-primary)" stroke-width="1.6"/>
+            <path d="M7 12h10" stroke="var(--color-primary)" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </span>
         <div>
-          <div style="font-weight:700">Hedera Proof Publisher</div>
-          <div style="font-size:.9rem;color:rgba(0,0,0,.6)">Compute → Sign (server) → Anchor</div>
+          <div class="panel__title">Hedera Proof Publisher</div>
+          <div class="panel__subtitle">Compute → Sign (server) → Anchor</div>
         </div>
       </div>
 
-      <form id="hederaForm" action="/api/hedera/publish" method="POST" novalidate>
+      <form id="hederaForm" class="form-grid" action="/api/hedera/publish" method="POST" novalidate>
         <label for="nodeId" class="sr-only">Node ID</label>
         <input id="nodeId" name="node_id" class="input" type="text" placeholder="Node ID (e.g. JOR-AMM-001)" required
                aria-required="true" data-field="node-id">
@@ -216,85 +282,89 @@
           placeholder='Paste canonical JSON reading, e.g. {"ts":"2025-10-18T12:00:00Z","pm2_5":12.3}' required
           aria-required="true" data-field="payload"></textarea>
 
-        <div style="display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap;">
-          <button id="previewHash" type="button" class="btn btn--accent" data-action="preview">Preview & Hash</button>
+        <div class="btn-row" role="group" aria-label="Form actions">
+          <button id="previewHash" type="button" class="btn btn--accent" data-action="preview">Preview &amp; Hash</button>
           <button id="publishHedera" type="button" class="btn btn--outline" data-action="publish">Publish to Hedera</button>
           <button id="clearForm" type="reset" class="btn" data-action="clear">Clear</button>
         </div>
       </form>
 
-      <div id="hederaFeedback" aria-live="polite" role="status" style="margin-top:1rem;">
+      <div id="hederaFeedback" class="feedback" aria-live="polite" role="status">
         <small class="muted">No proof published yet.</small>
       </div>
 
-      <details style="margin-top:1rem;">
+      <details>
         <summary>How it works</summary>
-        <ul class="list" style="margin-top:.5rem;">
+        <ul class="list">
           <li>Client computes a <strong>SHA-256</strong> digest of the reading (stable JSON).</li>
           <li>Client POSTs { node_id, ts, hash } to <code>/api/hedera/publish</code>.</li>
-          <li>Server (secure) signs and submits the small message to Hedera HCS topic.</li>
+          <li>Server (secure) signs and submits the small message to a Hedera HCS topic.</li>
           <li>Server returns <em>topicId</em> and <em>transactionId</em> for verification.</li>
         </ul>
       </details>
     </div>
 
-    <aside class="feature__img" aria-labelledby="lastProofTitle" style="padding:1rem;">
-      <div class="card" style="padding:1rem;border-radius:12px;">
-        <h4 id="lastProofTitle" style="margin:0 0 .5rem;">Last Published Proof</h4>
+    <aside class="card" aria-labelledby="lastProofTitle" data-reveal>
+      <h3 id="lastProofTitle" class="card__title">Last published proof</h3>
 
-        <div style="display:grid;gap:.5rem;">
-          <div style="font-size:.85rem;color:#6b7280;">Hash (SHA-256)</div>
-          <pre id="lastHash" style="background:#f6f8fa;padding:.6rem;border-radius:6px;white-space:pre-wrap;word-break:break-all;margin:0;">—</pre>
+      <div class="proof-grid">
+        <div class="proof-label">Hash (SHA-256)</div>
+        <pre id="lastHash">—</pre>
 
-          <div style="display:flex;gap:1rem;margin-top:.5rem;">
-            <div>
-              <div style="font-weight:700;">Topic ID</div>
-              <div id="lastTopic" style="color:#334155">—</div>
-            </div>
-            <div>
-              <div style="font-weight:700;">Transaction</div>
-              <div id="lastTx" style="color:#334155">—</div>
-            </div>
+        <div class="proof-meta">
+          <div>
+            <div class="proof-label">Topic ID</div>
+            <div id="lastTopic" class="proof-value">—</div>
           </div>
-
-          <a id="verifyLink" href="#" class="link-arrow" target="_blank" rel="noopener" style="margin-top:.5rem;display:inline-block;visibility:hidden;">
-            View on Hedera Explorer
-          </a>
+          <div>
+            <div class="proof-label">Transaction</div>
+            <div id="lastTx" class="proof-value">—</div>
+          </div>
         </div>
 
-        <hr style="margin:1rem 0;border:none;border-top:1px solid #eef2f6;" />
+        <a id="verifyLink" href="#" class="link-arrow is-hidden" target="_blank" rel="noopener">
+          View on Hedera Explorer
+        </a>
+      </div>
 
-        <h5 style="margin:.25rem 0 .5rem;">Recent Proofs</h5>
-        <div id="recentProofs" style="max-height:160px;overflow:auto;">
-          <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
-            <thead style="display:none;"></thead>
-            <tbody id="recentProofsBody">
-              <tr><td colspan="3" style="color:#6b7280">No proofs yet.</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <hr aria-hidden="true" style="border:none;border-top:1px solid var(--surface-border);margin:1.6rem 0;">
+
+      <h4 class="proof-label" style="margin-bottom:0.6rem;">Recent proofs</h4>
+      <div id="recentProofs" class="recent-proof-list">
+        <table class="recent-table" aria-describedby="recentProofsCaption">
+          <caption id="recentProofsCaption" class="sr-only">Recently published proofs</caption>
+          <thead></thead>
+          <tbody id="recentProofsBody">
+            <tr><td colspan="3" class="muted">No proofs yet.</td></tr>
+          </tbody>
+        </table>
       </div>
     </aside>
   </div>
 </section>
 
+</main>
 
-
-
+<!-- ===================== FOOTER ===================== -->
 <footer class="block block--dark footer">
   <div class="container grid footer__sections">
-    
-    
+
+    <section class="footer__brand">
+      <span class="footer__brand-row">
+        <img src="/images/wind-svgrepo-com (3).svg" alt="" aria-hidden="true">
+        <span class="footer__brand-name">Air-Quality Mesh</span>
+      </span>
+      <p class="footer__copryright">© 2025 Smart Air-Quality Mesh. Open environmental data, anchored on Hedera.</p>
+    </section>
+
     <section class="collapsible collapsible--expanded footer__section">
-      <header class="collapsible__header">
+      <div class="collapsible__header">
         <h2 class="collapsible__heading footer__heading">Platform</h2>
-        <svg class="icon icon--primary collapsible__search">
-          <use xlink:href="images/sprite.svg#search"></use>
-        </svg>
-      </header>
+        <svg class="icon icon--small collapsible__search" viewBox="0 0 24 24"><path fill="currentColor" d="m7 10l5 5l5-5z"/></svg>
+      </div>
       <div class="collapsible__content">
         <ul class="list">
-          <li><a href="https://www.iqair.com/air-quality-map">Live Map</a></li>
+          <li><a href="https://www.iqair.com/air-quality-map" target="_blank" rel="noopener">Live Map</a></li>
           <li><a href="/nodes">Sensor Nodes</a></li>
           <li><a href="/api">Open Data API</a></li>
         </ul>
@@ -302,25 +372,24 @@
     </section>
 
     <section class="collapsible footer__section">
-      <header class="collapsible__header">
+      <div class="collapsible__header">
         <h2 class="collapsible__heading footer__heading">Resources</h2>
-       
-      </header>
+        <svg class="icon icon--small collapsible__search" viewBox="0 0 24 24"><path fill="currentColor" d="m7 10l5 5l5-5z"/></svg>
+      </div>
       <div class="collapsible__content">
         <ul class="list">
-          <li><a href="https://zoinet.org/wp-content/uploads/2023/02/Air-quality-monitoring_EN.pdf">Documentation</a></li>
-          <li><a href="https://www.iqair.com/newsroom">Air Quality Reports</a></li>
+          <li><a href="https://zoinet.org/wp-content/uploads/2023/02/Air-quality-monitoring_EN.pdf" target="_blank" rel="noopener">Documentation</a></li>
+          <li><a href="reports.html">Proof Publisher</a></li>
+          <li><a href="https://www.iqair.com/newsroom" target="_blank" rel="noopener">Air Quality Reports</a></li>
         </ul>
       </div>
     </section>
 
     <section class="collapsible footer__section">
-      <header class="collapsible__header">
+      <div class="collapsible__header">
         <h2 class="collapsible__heading footer__heading">About</h2>
-        <svg class="icon icon--primary collapsible__search">
-          <use xlink:href="images/sprite.svg#search"></use>
-        </svg>
-      </header>
+        <svg class="icon icon--small collapsible__search" viewBox="0 0 24 24"><path fill="currentColor" d="m7 10l5 5l5-5z"/></svg>
+      </div>
       <div class="collapsible__content">
         <ul class="list">
           <li><a href="/about">Our Mission</a></li>
@@ -330,26 +399,9 @@
       </div>
     </section>
 
-    <section class="footer__brand">
-
-      <p class="footer__copryright">© 2025 Smart Air-Quality Mesh</p>
-    </section>
-
   </div>
 </footer>
 
-
-
-
-
-
-
-
-    <script src="main.js"></script>
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-        AOS.init();
-    </script>
+<script src="images/main.js"></script>
 </body>
-
 </html>

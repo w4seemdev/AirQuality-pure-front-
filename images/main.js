@@ -1,9 +1,48 @@
+// Collapsibles (footer sections + mobile nav). Toggling preserved as-is.
 const collapsibles = document.querySelectorAll(".collapsible");
 collapsibles.forEach((item) =>
   item.addEventListener("click", function () {
     this.classList.toggle("collapsible--expanded");
+    // Keep the hamburger button's aria-expanded in sync for screen readers.
+    const toggler = this.querySelector(".nav__toggler");
+    if (toggler) {
+      toggler.setAttribute(
+        "aria-expanded",
+        this.classList.contains("collapsible--expanded") ? "true" : "false"
+      );
+    }
   })
 );
+
+// Vanilla scroll-reveal (dependency-free replacement for AOS).
+// Elements marked [data-reveal] fade/slide in once when they enter the viewport.
+(function initReveal() {
+  const revealables = document.querySelectorAll("[data-reveal]");
+  if (!revealables.length) return;
+
+  const prefersReduced =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (prefersReduced || !("IntersectionObserver" in window)) {
+    revealables.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+  );
+
+  revealables.forEach((el) => observer.observe(el));
+})();
 
 
 // // مثال بيانات عقد — بدّلها من API أو JSON تبعك

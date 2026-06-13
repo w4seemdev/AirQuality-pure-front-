@@ -1,0 +1,8 @@
+# Logs
+*.log
+
+# Local dev tooling (Claude preview, editors)
+.claude/
+.vscode/
+.idea/
+.DS_Store
