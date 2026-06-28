@@ -6,3 +6,13 @@
 .vscode/
 .idea/
 .DS_Store
+
+# Secrets / credentials (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+service-account*.json
+credentials*.json
+client_secret*.json
+token.json
